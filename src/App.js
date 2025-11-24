@@ -1,23 +1,22 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import PetList from "./components/PetList";
 
 function App() {
+  const [filter, setFilter] = useState("");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="bg-light min-vh-100 py-5">
+      <div className="container">
+        <h1 className="text-center mb-5">Pet Search</h1>
+        <input
+          type="text"
+          className="form-control mb-4"
+          placeholder="Filter by animal..."
+          value={filter}
+          onChange={(e) => setFilter(e.target.value)}
+        />
+        <PetList filter={filter} />
+      </div>
     </div>
   );
 }
